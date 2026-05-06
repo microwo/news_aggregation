@@ -183,6 +183,7 @@ class FilteringConfig(BaseModel):
 
     ai_score_threshold: float = 7.0
     time_window_hours: int = 24
+    topic_focus: Optional[str] = None
 
 
 class Config(BaseModel):

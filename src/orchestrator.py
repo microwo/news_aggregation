@@ -523,6 +523,19 @@ class HorizonOrchestrator:
         self.console.print("🤖 Analyzing content with AI...")
 
         ai_client = create_ai_client(self.config.ai)
+
+        # Apply topic focus filter if configured
+        from .ai import prompts as prompts_module
+        topic_focus = getattr(self.config.filtering, 'topic_focus', None)
+        if topic_focus:
+            prompts_module.CONTENT_ANALYSIS_SYSTEM = prompts_module.CONTENT_ANALYSIS_SYSTEM.replace(
+                "{topic_focus_instruction}",
+                f"\n**IMPORTANT - Topic Focus:** Only score content related to **{topic_focus}** with 5 or above. "
+                f"Content NOT related to {topic_focus} MUST be scored 0-2 (Noise/Off-topic), regardless of its general quality."
+            )
+        else:
+            prompts_module.CONTENT_ANALYSIS_SYSTEM = prompts_module.CONTENT_ANALYSIS_SYSTEM.replace("{topic_focus_instruction}", "")
+
         analyzer = ContentAnalyzer(ai_client)
 
         return await analyzer.analyze_batch(items)

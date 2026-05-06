@@ -2,116 +2,104 @@
   "version": "1.0",
   "ai": {
     "provider": "openai",
-    "model": "deepseek-v4-pro",
-    "base_url": "https://api.deepseek.com",
-    "api_key_env": "OPENAI_API_KEY",
+    "model": "glm-4-flash",
+    "base_url": "https://open.bigmodel.cn/api/paas/v4",
+    "api_key_env": "ZHIPU_API_KEY",
     "temperature": 0.3,
-    "max_tokens": 8192,
+    "max_tokens": 4096,
+    "throttle_sec": 1,
     "languages": [
       "zh",
       "en"
     ]
   },
   "sources": {
-    "github": [
-      {
-        "type": "user_events",
-        "username": "karpathy",
-        "enabled": true
-      },
-      {
-        "type": "repo_releases",
-        "owner": "vllm-project",
-        "repo": "vllm",
-        "enabled": true
-      },
-      {
-        "type": "repo_releases",
-        "owner": "sgl-project",
-        "repo": "sglang",
-        "enabled": true
-      },
-      {
-        "type": "repo_releases",
-        "owner": "triton-lang",
-        "repo": "triton",
-        "enabled": true
-      }
-    ],
+    "github": [],
     "hackernews": {
-      "enabled": true,
-      "fetch_top_stories": 30,
-      "min_score": 150
+      "enabled": false
     },
     "rss": [
       {
-        "name": "Simon Willison",
-        "url": "https://simonwillison.net/atom/everything/",
+        "name": "36氪",
+        "url": "https://36kr.com/feed",
         "enabled": true,
-        "category": "ai-tools"
+        "category": "tech-media"
       },
       {
-        "name": "GitHub Trending - Daily",
+        "name": "InfoQ 中文",
+        "url": "https://rsshub.app/infoq/topic/auto",
+        "enabled": true,
+        "category": "tech-media"
+      },
+      {
+        "name": "掘金热门",
+        "url": "https://rsshub.app/juejin/trending/monthly",
+        "enabled": true,
+        "category": "tech-media"
+      },
+      {
+        "name": "开源中国",
+        "url": "https://www.oschina.net/news/rss",
+        "enabled": true,
+        "category": "tech-media"
+      },
+      {
+        "name": "IT之家",
+        "url": "https://www.ithome.com/rss/",
+        "enabled": true,
+        "category": "tech-media"
+      },
+      {
+        "name": "虎嗅",
+        "url": "https://www.huxiu.com/rss/0.xml",
+        "enabled": true,
+        "category": "tech-media"
+      },
+      {
+        "name": "钛媒体",
+        "url": "https://www.tmtpost.com/rss.xml",
+        "enabled": true,
+        "category": "tech-media"
+      },
+      {
+        "name": "知乎热榜",
+        "url": "https://rsshub.app/zhihu/hotlist",
+        "enabled": true,
+        "category": "trending"
+      },
+      {
+        "name": "微博热搜",
+        "url": "https://rsshub.app/weibo/search/hot",
+        "enabled": true,
+        "category": "trending"
+      },
+      {
+        "name": "B站热门",
+        "url": "https://rsshub.app/bilibili/popular/all",
+        "enabled": true,
+        "category": "trending"
+      },
+      {
+        "name": "GitHub Trending",
         "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
         "enabled": true,
-        "category": "github-trending"
-      },
-      {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
-        "enabled": true,
-        "category": "linux-kernel"
+        "category": "oss"
       }
     ],
     "reddit": {
-      "enabled": true,
-      "subreddits": [
-        {
-          "subreddit": "MachineLearning",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 15,
-          "min_score": 60
-        },
-        {
-          "subreddit": "LocalLLaMA",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 15,
-          "min_score": 60
-        }
-      ],
-      "users": [],
-      "fetch_comments": 10
+      "enabled": false
     },
     "telegram": {
-      "enabled": true,
-      "channels": [
-        {
-          "channel": "zaihuapd",
-          "enabled": true,
-          "fetch_limit": 20
-        }
-      ]
+      "enabled": false
     },
     "twitter": {
-      "enabled": true,
-      "users": [
-        "karpathy",
-        "roifex"
-      ],
-      "fetch_limit": 10,
-      "fetch_reply_text": false,
-      "max_replies_per_tweet": 3,
-      "max_tweets_to_expand": 10,
-      "reply_min_likes": 5
+      "enabled": false
     }
   },
   "filtering": {
     "ai_score_threshold": 8.0,
-    "time_window_hours": 24
+    "time_window_hours": 24,
+    "topic_focus": "人工智能（AI）、大模型、机器学习、深度学习、AIGC、AI芯片、AI应用、智能驾驶、机器人"
   },
   "webhook": {
     "enabled": true,
